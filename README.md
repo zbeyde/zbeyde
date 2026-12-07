@@ -7,15 +7,41 @@
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-gradient: linear-gradient(135deg, #f4f9f6 0%, #eef2fb 50%, #fbf7f0 100%);
-            --card-bg: rgba(255, 255, 255, 0.9);
-            --mint: #b8e8d4;
-            --lavender: #d6c7f7;
-            --sage: #cde6c4;
-            --apricot: #f9dec9;
-            --text-main: #35424a;
-            --text-muted: #5d6d7e;
-            --accent: #5b8c85;
+            --bg-gradient: linear-gradient(135deg, #eef8f4 0%, #eaf0fc 50%, #fdf5ea 100%);
+            --card-bg: rgba(255, 255, 255, 0.92);
+            --mint: #a8e4cc;
+            --lavender: #cbb9f7;
+            --sage: #c3e2ba;
+            --apricot: #f9d4b7;
+            --sky: #bce2f7;
+            --text-main: #2f3d46;
+            --text-muted: #5a6b78;
+            --accent: #4c837b;
+            --theme-glow: rgba(168, 228, 204, 0.55);
+        }
+
+        body.mood-curious {
+            --bg-gradient: linear-gradient(135deg, #e8f3fc 0%, #ece8fc 55%, #f5f9fc 100%);
+            --accent: #4a6fa5;
+            --theme-glow: rgba(188, 226, 247, 0.6);
+        }
+
+        body.mood-inspired {
+            --bg-gradient: linear-gradient(135deg, #f3ecfc 0%, #fcf1e6 55%, #eefaf3 100%);
+            --accent: #7b5ea7;
+            --theme-glow: rgba(203, 185, 247, 0.6);
+        }
+
+        body.mood-cozy {
+            --bg-gradient: linear-gradient(135deg, #fdf3e7 0%, #f4f8ec 55%, #eef4fa 100%);
+            --accent: #9c6b43;
+            --theme-glow: rgba(249, 212, 183, 0.65);
+        }
+
+        body.mood-explorer {
+            --bg-gradient: linear-gradient(135deg, #e6f7f1 0%, #e7f3fa 55%, #f6f8e8 100%);
+            --accent: #2e7d6b;
+            --theme-glow: rgba(168, 228, 204, 0.65);
         }
 
         * {
@@ -27,27 +53,55 @@
 
         body {
             background: var(--bg-gradient);
+            background-size: 200% 200%;
+            animation: bgShift 16s ease infinite;
             min-height: 100vh;
             color: var(--text-main);
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 45px 20px 60px;
+            padding: 50px 20px 70px;
             position: relative;
             overflow-x: hidden;
+            transition: background 0.6s ease;
         }
 
-        /* Arka plan yumuşak pastel lekeler (pembe yok) */
+        @keyframes bgShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Canlı Arka Plan Pastel Baloncukları */
         .bg-shape {
             position: fixed;
             border-radius: 50%;
-            filter: blur(75px);
+            filter: blur(70px);
             z-index: -1;
-            opacity: 0.65;
+            opacity: 0.72;
+            animation: floatShape 11s ease-in-out infinite alternate;
+            transition: background 0.6s ease;
         }
-        .s1 { width: 320px; height: 320px; background: var(--mint); top: -60px; left: -60px; }
-        .s2 { width: 360px; height: 360px; background: var(--lavender); bottom: -80px; right: -60px; }
-        .s3 { width: 260px; height: 260px; background: var(--apricot); top: 42%; left: 58%; }
+        .s1 { width: 340px; height: 340px; background: var(--mint); top: -70px; left: -70px; }
+        .s2 { width: 380px; height: 380px; background: var(--lavender); bottom: -90px; right: -70px; animation-delay: -4s; }
+        .s3 { width: 280px; height: 280px; background: var(--apricot); top: 38%; left: 62%; animation-delay: -7s; }
+        .s4 { width: 220px; height: 220px; background: var(--sky); bottom: 18%; left: 10%; animation-delay: -2s; }
+
+        @keyframes floatShape {
+            0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+            100% { transform: translate(32px, -28px) scale(1.09) rotate(8deg); }
+        }
 
         /* Dil Değiştirme Butonu */
         .lang-switch {
@@ -62,92 +116,207 @@
             font-weight: 700;
             font-size: 0.92rem;
             color: var(--text-main);
-            box-shadow: 0 6px 18px rgba(91, 140, 133, 0.14);
+            box-shadow: 0 8px 20px rgba(47, 61, 70, 0.1);
             transition: all 0.25s ease;
-            backdrop-filter: blur(8px);
+            backdrop-filter: blur(10px);
             z-index: 100;
         }
 
         .lang-switch:hover {
-            transform: translateY(-2px);
+            transform: translateY(-2px) scale(1.03);
             background: var(--mint);
-            color: #233138;
         }
 
         /* Ana Profil Kartı */
         .profile-card {
             background: var(--card-bg);
-            backdrop-filter: blur(12px);
-            max-width: 780px;
+            backdrop-filter: blur(14px);
+            max-width: 800px;
             width: 100%;
-            border-radius: 32px;
-            padding: 40px 32px;
+            border-radius: 34px;
+            padding: 42px 34px;
             text-align: center;
-            box-shadow: 0 16px 36px rgba(53, 66, 74, 0.07);
+            box-shadow: 0 18px 42px rgba(47, 61, 70, 0.08), 0 0 0 4px var(--theme-glow);
             border: 2px solid rgba(255, 255, 255, 0.95);
             margin-bottom: 28px;
+            animation: fadeUp 0.6s ease both;
+            transition: box-shadow 0.5s ease;
         }
 
         .avatar {
-            width: 102px;
-            height: 102px;
+            width: 108px;
+            height: 108px;
             border-radius: 50%;
-            background: linear-gradient(135deg, var(--mint), var(--lavender));
+            background: linear-gradient(135deg, var(--mint), var(--lavender), var(--apricot));
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 40px;
+            font-size: 44px;
             margin: 0 auto 18px;
-            box-shadow: 0 8px 20px rgba(184, 232, 212, 0.45);
+            box-shadow: 0 10px 24px rgba(76, 131, 123, 0.22);
             border: 4px solid #fff;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            animation: gentlePulse 3.5s ease-in-out infinite;
+        }
+
+        @keyframes gentlePulse {
+            0%, 100% { box-shadow: 0 10px 24px rgba(76, 131, 123, 0.2); }
+            50% { box-shadow: 0 12px 30px rgba(155, 126, 222, 0.35); }
+        }
+
+        .avatar:hover {
+            transform: rotate(14deg) scale(1.1);
         }
 
         h1 {
-            font-size: 2rem;
+            font-size: 2.05rem;
             font-weight: 700;
             margin-bottom: 6px;
-            color: #27343b;
+            color: #233038;
         }
 
         .subtitle {
-            font-size: 1.05rem;
+            font-size: 1.06rem;
             color: var(--accent);
             font-weight: 700;
-            margin-bottom: 18px;
+            margin-bottom: 16px;
         }
 
         .bio {
             font-size: 1rem;
             line-height: 1.75;
             color: var(--text-muted);
-            max-width: 620px;
-            margin: 0 auto 24px;
+            max-width: 640px;
+            margin: 0 auto 22px;
         }
+
+        /* Rozetler */
+        .tags-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .tag-badge {
+            font-size: 0.86rem;
+            font-weight: 700;
+            padding: 7px 15px;
+            border-radius: 999px;
+            color: #2f3d46;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            cursor: default;
+        }
+
+        .tag-badge:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 6px 14px rgba(47, 61, 70, 0.08);
+        }
+
+        .t1 { background: #dff6ec; }
+        .t2 { background: #eae3fc; }
+        .t3 { background: #fdecd9; }
+        .t4 { background: #e3f4fa; }
 
         .email-pill {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: linear-gradient(135deg, var(--mint) 0%, var(--apricot) 100%);
-            color: #27343b;
+            background: linear-gradient(135deg, var(--mint) 0%, var(--sky) 50%, var(--apricot) 100%);
+            background-size: 200% 200%;
+            color: #233038;
             text-decoration: none;
-            padding: 12px 24px;
+            padding: 12px 26px;
             border-radius: 999px;
             font-weight: 700;
             font-size: 0.95rem;
-            box-shadow: 0 6px 16px rgba(91, 140, 133, 0.16);
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            box-shadow: 0 6px 18px rgba(76, 131, 123, 0.2);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background-position 0.5s ease;
+            cursor: pointer;
+            border: none;
         }
 
         .email-pill:hover {
-            transform: translateY(-2px) scale(1.02);
-            box-shadow: 0 10px 22px rgba(91, 140, 133, 0.22);
+            transform: translateY(-2px) scale(1.03);
+            background-position: 100% 50%;
+            box-shadow: 0 10px 24px rgba(76, 131, 123, 0.28);
+        }
+
+        /* Günlük Mod Seçici Kartı */
+        .mood-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            max-width: 800px;
+            width: 100%;
+            border-radius: 28px;
+            padding: 22px 26px;
+            border: 2px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 10px 26px rgba(47, 61, 70, 0.06);
+            margin-bottom: 26px;
+            animation: fadeUp 0.7s ease both;
+        }
+
+        .mood-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .mood-title {
+            font-weight: 700;
+            font-size: 1.02rem;
+            color: #233038;
+        }
+
+        .mood-status {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--accent);
+            background: rgba(255, 255, 255, 0.8);
+            padding: 5px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(76, 131, 123, 0.22);
+        }
+
+        .mood-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .mood-btn {
+            background: #f5f8fa;
+            border: 2px solid transparent;
+            color: #2f3d46;
+            padding: 9px 16px;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.22s ease;
+        }
+
+        .mood-btn:hover {
+            transform: translateY(-2px);
+            background: #eaf4f1;
+        }
+
+        .mood-btn.active {
+            background: linear-gradient(135deg, var(--mint), var(--lavender));
+            border-color: #ffffff;
+            box-shadow: 0 6px 16px rgba(76, 131, 123, 0.22);
+            transform: translateY(-2px) scale(1.03);
         }
 
         .section-hint {
-            font-size: 0.95rem;
+            font-size: 0.96rem;
             color: var(--text-muted);
-            margin-bottom: 20px;
+            margin-bottom: 18px;
             font-weight: 700;
             text-align: center;
         }
@@ -155,31 +324,51 @@
         /* Baloncuk Kutular */
         .bubbles-container {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
             gap: 20px;
-            max-width: 780px;
+            max-width: 800px;
             width: 100%;
             align-items: start;
+            margin-bottom: 30px;
+            animation: fadeUp 0.8s ease both;
         }
 
         .bubble-box {
             background: var(--card-bg);
-            border-radius: 26px;
-            padding: 22px 24px;
+            border-radius: 28px;
+            padding: 22px 25px;
             cursor: pointer;
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease;
             border: 2px solid rgba(255, 255, 255, 0.95);
-            box-shadow: 0 8px 22px rgba(53, 66, 74, 0.05);
+            box-shadow: 0 8px 24px rgba(47, 61, 70, 0.06);
+            position: relative;
+            overflow: hidden;
         }
 
-        .bubble-box:nth-child(1) { border-bottom: 5px solid #9ad9c2; }
-        .bubble-box:nth-child(2) { border-bottom: 5px solid #c3b1f0; }
-        .bubble-box:nth-child(3) { border-bottom: 5px solid #f5c7a3; }
-        .bubble-box:nth-child(4) { border-bottom: 5px solid #b5d8b2; }
+        .bubble-box::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+            transition: left 0.65s ease;
+            pointer-events: none;
+        }
+
+        .bubble-box:hover::before {
+            left: 130%;
+        }
+
+        .bubble-box:nth-child(1) { border-bottom: 5px solid #96d8be; }
+        .bubble-box:nth-child(2) { border-bottom: 5px solid #bfa9f2; }
+        .bubble-box:nth-child(3) { border-bottom: 5px solid #f4c29b; }
+        .bubble-box:nth-child(4) { border-bottom: 5px solid #9fd2f0; }
 
         .bubble-box:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 26px rgba(53, 66, 74, 0.09);
+            transform: translateY(-5px) scale(1.01);
+            box-shadow: 0 14px 28px rgba(47, 61, 70, 0.1);
         }
 
         .bubble-header {
@@ -189,7 +378,7 @@
             gap: 12px;
             font-weight: 700;
             font-size: 1.08rem;
-            color: #27343b;
+            color: #233038;
         }
 
         .bubble-title-wrap {
@@ -199,7 +388,12 @@
         }
 
         .bubble-icon {
-            font-size: 1.35rem;
+            font-size: 1.38rem;
+            transition: transform 0.3s ease;
+        }
+
+        .bubble-box:hover .bubble-icon {
+            transform: scale(1.15) rotate(-6deg);
         }
 
         .arrow {
@@ -213,11 +407,10 @@
             transform: rotate(180deg);
         }
 
-        /* Kesintisiz Açılan İçerik Alanı */
         .bubble-collapse {
             display: grid;
             grid-template-rows: 0fr;
-            transition: grid-template-rows 0.35s ease;
+            transition: grid-template-rows 0.36s ease;
         }
 
         .bubble-box.active .bubble-collapse {
@@ -231,14 +424,14 @@
         .bubble-content {
             padding-top: 14px;
             margin-top: 14px;
-            border-top: 1px dashed rgba(91, 140, 133, 0.28);
+            border-top: 1px dashed rgba(76, 131, 123, 0.3);
             font-size: 0.95rem;
-            line-height: 1.7;
+            line-height: 1.72;
             color: var(--text-muted);
         }
 
         .bubble-content h4 {
-            color: #27343b;
+            color: #233038;
             font-size: 1rem;
             margin: 14px 0 6px;
         }
@@ -264,23 +457,239 @@
             margin-bottom: 6px;
         }
 
+        /* Günün İlham Sözü Kutusu */
+        .quote-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            max-width: 800px;
+            width: 100%;
+            border-radius: 26px;
+            padding: 20px 26px;
+            border: 2px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 8px 24px rgba(47, 61, 70, 0.06);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+
+        .quote-text-wrap {
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .quote-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--accent);
+            margin-bottom: 4px;
+        }
+
+        .quote-text {
+            font-size: 0.98rem;
+            font-weight: 600;
+            color: var(--text-main);
+            font-style: italic;
+        }
+
+        .quote-btn {
+            background: linear-gradient(135deg, #e7f6f0, #ebe5fc);
+            border: 1.5px solid rgba(76, 131, 123, 0.25);
+            color: #233038;
+            padding: 9px 18px;
+            border-radius: 999px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.22s ease;
+            white-space: nowrap;
+        }
+
+        .quote-btn:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 6px 14px rgba(76, 131, 123, 0.16);
+        }
+
+        /* Kısa Not Bırakma Duvarı */
+        .notes-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(14px);
+            max-width: 800px;
+            width: 100%;
+            border-radius: 30px;
+            padding: 28px 30px;
+            border: 2px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 12px 30px rgba(47, 61, 70, 0.07);
+        }
+
+        .notes-header {
+            margin-bottom: 18px;
+        }
+
+        .notes-header h3 {
+            font-size: 1.2rem;
+            color: #233038;
+            margin-bottom: 4px;
+        }
+
+        .notes-header p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+        }
+
+        .note-form {
+            display: grid;
+            grid-template-columns: 1fr 2fr auto;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .note-input {
+            background: #f6f9fb;
+            border: 2px solid #e2ecf2;
+            border-radius: 18px;
+            padding: 11px 15px;
+            font-size: 0.92rem;
+            color: #233038;
+            outline: none;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .note-input:focus {
+            border-color: var(--accent);
+            background: #ffffff;
+        }
+
+        .note-submit {
+            background: linear-gradient(135deg, var(--mint), var(--sky));
+            border: none;
+            border-radius: 18px;
+            padding: 11px 20px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            color: #233038;
+            cursor: pointer;
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+            white-space: nowrap;
+        }
+
+        .note-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(76, 131, 123, 0.22);
+        }
+
+        .notes-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+        }
+
+        .sticky-note {
+            background: linear-gradient(160deg, #ffffff 0%, #f4faf7 100%);
+            border: 1.5px solid rgba(76, 131, 123, 0.18);
+            border-radius: 20px;
+            padding: 15px 17px;
+            box-shadow: 0 6px 16px rgba(47, 61, 70, 0.04);
+            animation: fadeUp 0.35s ease both;
+            position: relative;
+        }
+
+        .sticky-note:nth-child(3n+2) {
+            background: linear-gradient(160deg, #ffffff 0%, #f6f2fd 100%);
+        }
+
+        .sticky-note:nth-child(3n+3) {
+            background: linear-gradient(160deg, #ffffff 0%, #fef6ec 100%);
+        }
+
+        .sticky-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+            font-size: 0.82rem;
+        }
+
+        .sticky-author {
+            font-weight: 700;
+            color: #233038;
+        }
+
+        .sticky-mood {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .sticky-text {
+            font-size: 0.93rem;
+            line-height: 1.55;
+            color: var(--text-muted);
+            word-break: break-word;
+        }
+
+        .sticky-time {
+            margin-top: 8px;
+            font-size: 0.75rem;
+            color: #8899a6;
+        }
+
+        /* Toast Bildirimi */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: #233038;
+            color: #fff;
+            padding: 11px 22px;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.16);
+            opacity: 0;
+            transition: all 0.35s ease;
+            z-index: 200;
+            pointer-events: none;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        @media (max-width: 720px) {
+            .note-form {
+                grid-template-columns: 1fr;
+            }
+        }
+
         @media (max-width: 600px) {
-            h1 { font-size: 1.6rem; }
-            .profile-card { padding: 28px 20px; }
+            h1 { font-size: 1.65rem; }
+            .profile-card, .notes-card { padding: 26px 20px; }
             .bubbles-container { grid-template-columns: 1fr; }
+            .quote-card { flex-direction: column; align-items: flex-start; }
         }
     </style>
 </head>
-<body>
+<body class="mood-explorer">
 
     <div class="bg-shape s1"></div>
     <div class="bg-shape s2"></div>
     <div class="bg-shape s3"></div>
+    <div class="bg-shape s4"></div>
 
     <button type="button" class="lang-switch" id="langBtn">🇬🇧 English</button>
 
     <div class="profile-card">
-        <div class="avatar">🌿</div>
+        <div class="avatar" id="avatarIcon" title="Tıkla ve ikon değiştir!">🌿</div>
         <h1>Zübeyde Ulusal</h1>
         <div class="subtitle" data-tr="Sosyal Hizmet Öğrencisi & İçerik Tasarımcısı" data-en="Social Work Student & Content Designer">
             Sosyal Hizmet Öğrencisi & İçerik Tasarımcısı
@@ -291,10 +700,31 @@
             Merhaba! İnsanların hayatına dokunan sosyal çalışmalarda yer almayı, yaratıcı tasarımlar üretmeyi ve gezerek öğrenmeyi çok seven bir üniversite öğrencisiyim. Detayları görmek için aşağıdaki baloncuklara tıklayabilirsin!
         </p>
 
-        <a href="mailto:zu.ulusal@gmail.com" class="email-pill">
+        <div class="tags-wrap">
+            <span class="tag-badge t1" data-tr="🧭 Gezerek Öğrenme" data-en="🧭 Learning by Exploring">🧭 Gezerek Öğrenme</span>
+            <span class="tag-badge t2" data-tr="🤝 Sosyal Hizmet Gönüllüsü" data-en="🤝 Social Work Volunteer">🤝 Sosyal Hizmet Gönüllüsü</span>
+            <span class="tag-badge t3" data-tr="🎨 Görsel Tasarım" data-en="🎨 Visual Design">🎨 Görsel Tasarım</span>
+            <span class="tag-badge t4" data-tr="🌱 Sürekli Gelişim" data-en="🌱 Continuous Growth">🌱 Sürekli Gelişim</span>
+        </div>
+
+        <a href="mailto:zu.ulusal@gmail.com" class="email-pill" id="emailBtn">
             <span>✉️</span>
             <span data-tr="İletişim: zu.ulusal@gmail.com" data-en="Contact: zu.ulusal@gmail.com">İletişim: zu.ulusal@gmail.com</span>
         </a>
+    </div>
+
+    <!-- Günlük Mod Seçici -->
+    <div class="mood-card">
+        <div class="mood-top">
+            <div class="mood-title" data-tr="🌤️ Bugünkü Modun Nasıl?" data-en="🌤️ How Is Your Mood Today?">🌤️ Bugünkü Modun Nasıl?</div>
+            <div class="mood-status" id="moodStatus" data-tr="Seçili Mod: 🧭 Gezgin" data-en="Current Mood: 🧭 Explorer">Seçili Mod: 🧭 Gezgin</div>
+        </div>
+        <div class="mood-buttons">
+            <button type="button" class="mood-btn active" data-mood="explorer" data-tr="🧭 Gezgin" data-en="🧭 Explorer">🧭 Gezgin</button>
+            <button type="button" class="mood-btn" data-mood="curious" data-tr="🔍 Meraklı" data-en="🔍 Curious">🔍 Meraklı</button>
+            <button type="button" class="mood-btn" data-mood="inspired" data-tr="✨ İlham Dolu" data-en="✨ Inspired">✨ İlham Dolu</button>
+            <button type="button" class="mood-btn" data-mood="cozy" data-tr="☕ Sıcak & Sakin" data-en="☕ Warm & Cozy">☕ Sıcak & Sakin</button>
+        </div>
     </div>
 
     <div class="section-hint" data-tr="✨ Başlıklı kutucuklara tıklayarak detayları açabilirsin" data-en="✨ Click on the bubble boxes to open details">
@@ -490,8 +920,124 @@
 
     </div>
 
+    <!-- Günün İlham Sözü -->
+    <div class="quote-card">
+        <div class="quote-text-wrap">
+            <div class="quote-label" data-tr="✨ Günün Küçük Notu" data-en="✨ Little Note of the Day">✨ Günün Küçük Notu</div>
+            <div class="quote-text" id="quoteDisplay">“İnsanların hayatına dokunan küçük bir iyilik, dünyayı değiştiren büyük bir adımdır.”</div>
+        </div>
+        <button type="button" class="quote-btn" id="newQuoteBtn" data-tr="🔄 Yeni Söz" data-en="🔄 New Quote">🔄 Yeni Söz</button>
+    </div>
+
+    <!-- Kısa Not Bırakma Duvarı -->
+    <div class="notes-card">
+        <div class="notes-header">
+            <h3 data-tr="💌 Kısa Not Bırak" data-en="💌 Leave a Short Note">💌 Kısa Not Bırak</h3>
+            <p data-tr="Sayfayı ziyaret ettikten sonra küçük bir selam ya da not bırakabilirsin!" data-en="Feel free to leave a quick hello or note after visiting the page!">
+                Sayfayı ziyaret ettikten sonra küçük bir selam ya da not bırakabilirsin!
+            </p>
+        </div>
+
+        <form class="note-form" id="noteForm">
+            <input type="text" class="note-input" id="noteName" maxlength="30" placeholder="Adın veya rumuzun">
+            <input type="text" class="note-input" id="noteMessage" maxlength="160" placeholder="Kısa notun..." required>
+            <button type="submit" class="note-submit" id="noteSubmitBtn">📌 Not Bırak</button>
+        </form>
+
+        <div class="notes-list" id="notesList"></div>
+    </div>
+
+    <div class="toast" id="toastMsg">📋 E-posta adresi kopyalandı!</div>
+
     <script>
         let currentLang = 'tr';
+        let currentMoodKey = 'explorer';
+        let quoteIndex = 0;
+
+        const moodMeta = {
+            explorer: { tr: '🧭 Gezgin', en: '🧭 Explorer' },
+            curious: { tr: '🔍 Meraklı', en: '🔍 Curious' },
+            inspired: { tr: '✨ İlham Dolu', en: '✨ Inspired' },
+            cozy: { tr: '☕ Sıcak & Sakin', en: '☕ Warm & Cozy' }
+        };
+
+        const quotes = [
+            {
+                tr: '“İnsanların hayatına dokunan küçük bir iyilik, dünyayı değiştiren büyük bir adımdır.”',
+                en: '“A small act of kindness that touches someone’s life is a big step toward changing the world.”'
+            },
+            {
+                tr: '“Gezerek öğrenilen her yol, insana yepyeni bir pencere açar.”',
+                en: '“Every road learned through travel opens a brand-new window to the world.”'
+            },
+            {
+                tr: '“Yaratıcılık, hayal gücünün cesaretle buluştuğu yerde başlar.”',
+                en: '“Creativity begins where imagination meets courage.”'
+            },
+            {
+                tr: '“Birlikte üretmek ve paylaşmak, toplumu güzelleştiren en güçlü bağdır.”',
+                en: '“Creating and sharing together is the strongest bond that makes society better.”'
+            }
+        ];
+
+        const defaultNotes = [
+            {
+                name: 'Zeynep',
+                mood: 'explorer',
+                text: 'Sayfa harika olmuş, gezerek öğrenme detayı çok tatlı!',
+                time: 'Bugün'
+            },
+            {
+                name: 'Emre',
+                mood: 'inspired',
+                text: 'Renk geçişleri ve açılan kutular çok keyifli duruyor.',
+                time: 'Bugün'
+            }
+        ];
+
+        function loadNotes() {
+            try {
+                const saved = JSON.parse(localStorage.getItem('zubeyde_guest_notes'));
+                return Array.isArray(saved) && saved.length > 0 ? saved : defaultNotes;
+            } catch {
+                return defaultNotes;
+            }
+        }
+
+        let notes = loadNotes();
+
+        function saveNotes() {
+            try {
+                localStorage.setItem('zubeyde_guest_notes', JSON.stringify(notes));
+            } catch {
+                // Depolama dolu veya kapalıysa sessizce devam et
+            }
+        }
+
+        function escapeHTML(str) {
+            return str
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function renderNotes() {
+            const listEl = document.getElementById('notesList');
+            listEl.innerHTML = notes.map((n) => {
+                const moodLabel = moodMeta[n.mood] ? moodMeta[n.mood][currentLang] : moodMeta.explorer[currentLang];
+                return `
+                    <div class="sticky-note">
+                        <div class="sticky-top">
+                            <span class="sticky-author">${escapeHTML(n.name || (currentLang === 'tr' ? 'Misafir' : 'Guest'))}</span>
+                            <span class="sticky-mood">${moodLabel}</span>
+                        </div>
+                        <div class="sticky-text">${escapeHTML(n.text)}</div>
+                        <div class="sticky-time">${escapeHTML(n.time || '')}</div>
+                    </div>
+                `;
+            }).join('');
+        }
 
         // Baloncuk aç/kapat
         document.querySelectorAll('.bubble-box').forEach((box) => {
@@ -509,6 +1055,82 @@
             });
         });
 
+        // Günlük mod seçimi
+        function updateMoodStatusText() {
+            const label = moodMeta[currentMoodKey][currentLang];
+            document.getElementById('moodStatus').textContent =
+                currentLang === 'tr' ? `Seçili Mod: ${label}` : `Current Mood: ${label}`;
+        }
+
+        document.querySelectorAll('.mood-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const mood = btn.getAttribute('data-mood');
+                currentMoodKey = mood;
+                document.body.className = `mood-${mood}`;
+                document.querySelectorAll('.mood-btn').forEach((b) => b.classList.remove('active'));
+                btn.classList.add('active');
+                updateMoodStatusText();
+            });
+        });
+
+        // E-posta tıklayınca hem kopyala hem bildirim göster
+        document.getElementById('emailBtn').addEventListener('click', () => {
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText('zu.ulusal@gmail.com');
+            }
+            const toast = document.getElementById('toastMsg');
+            toast.textContent = currentLang === 'tr'
+                ? '📋 zu.ulusal@gmail.com panoya kopyalandı!'
+                : '📋 zu.ulusal@gmail.com copied to clipboard!';
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2600);
+        });
+
+        // Avatar ikonuna tıklayınca emoji değiştir
+        const avatars = ['🌿', '🧭', '🎨', '✨', '🌸'];
+        let avatarIdx = 0;
+        document.getElementById('avatarIcon').addEventListener('click', (e) => {
+            avatarIdx = (avatarIdx + 1) % avatars.length;
+            e.target.textContent = avatars[avatarIdx];
+        });
+
+        // Yeni ilham sözü getir
+        document.getElementById('newQuoteBtn').addEventListener('click', () => {
+            quoteIndex = (quoteIndex + 1) % quotes.length;
+            document.getElementById('quoteDisplay').textContent = quotes[quoteIndex][currentLang];
+        });
+
+        // Kısa not bırakma
+        document.getElementById('noteForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nameInput = document.getElementById('noteName');
+            const msgInput = document.getElementById('noteMessage');
+            const text = msgInput.value.trim();
+            if (!text) return;
+
+            const name = nameInput.value.trim() || (currentLang === 'tr' ? 'Misafir' : 'Guest');
+            const nowTime = new Date().toLocaleTimeString(currentLang === 'tr' ? 'tr-TR' : 'en-US', {
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+
+            notes.unshift({
+                name,
+                mood: currentMoodKey,
+                text,
+                time: nowTime
+            });
+
+            saveNotes();
+            renderNotes();
+            msgInput.value = '';
+
+            const toast = document.getElementById('toastMsg');
+            toast.textContent = currentLang === 'tr' ? '💌 Notun duvara eklendi!' : '💌 Your note was added!';
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2400);
+        });
+
         // Türkçe / İngilizce geçiş
         function setLanguage(lang) {
             currentLang = lang;
@@ -519,12 +1141,26 @@
                 el.textContent = el.getAttribute(`data-${currentLang}`);
             });
 
+            document.getElementById('quoteDisplay').textContent = quotes[quoteIndex][currentLang];
+            document.getElementById('noteName').placeholder =
+                currentLang === 'tr' ? 'Adın veya rumuzun' : 'Your name or nickname';
+            document.getElementById('noteMessage').placeholder =
+                currentLang === 'tr' ? 'Kısa notun...' : 'Your short note...';
+            document.getElementById('noteSubmitBtn').textContent =
+                currentLang === 'tr' ? '📌 Not Bırak' : '📌 Post Note';
+
+            updateMoodStatusText();
+            renderNotes();
             document.documentElement.lang = currentLang;
         }
 
         document.getElementById('langBtn').addEventListener('click', () => {
             setLanguage(currentLang === 'tr' ? 'en' : 'tr');
         });
+
+        // İlk açılışta notları çiz
+        renderNotes();
     </script>
 </body>
 </html>
+ 
